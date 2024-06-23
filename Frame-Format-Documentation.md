@@ -1,5 +1,6 @@
-## Frame format
-not to be confused with the very first Velocity FRAME format used only in the first version of Swarm
+## New Frame format
+- Not to be confused with the initial `FRAME` format used only in the first version of Swarm.
+- Not yet updated or synchronized with actual parsing code.
 
 ### Header
 
