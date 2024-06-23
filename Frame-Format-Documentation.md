@@ -5,8 +5,8 @@ not to be confused with the very first Velocity FRAME format used only in the fi
 
 | Offset | Size   | Description                  | Value    |
 |--------|--------|------------------------------|----------|
-| 0x00   | 4      | ? Frame state ID             | 0, 1, 2  |
-| 0x04   | 4      | ? Frame state group          | 0 or 1   |
+| 0x00   | 4      | Hot spot X                   |          |
+| 0x04   | 4      | Hot spot Y                   |          |
 | 0x08   | 1      | Embedded image is compressed | 0 or 1   |
 | 0x09   | 1 or 4 | File size                    | \*0x01   |
 | 0x0A   | 4      | Deflated file size           | \*       |
@@ -109,8 +109,8 @@ TN: Swarm Demo (1998/07/14) uses a different frame format.
     * 0x18 - frm24
     * 0x20 - frm32
         [TN: RLE-encoded 24-bit frames are marked as having the frm32 type]
-2  = x offset
-2  = y offset
+2  = hot spot x
+2  = hot spot y
 2  = width
 2  = height
 2  = engine revision [TN: scan this]
