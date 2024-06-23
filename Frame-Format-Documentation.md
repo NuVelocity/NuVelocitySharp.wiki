@@ -94,7 +94,7 @@
 | 0x04   | 4    | Height      |
 
 
-## Frame `frm`,`frm16`/`frm24`/`frm32` format
+## Frame `frm`/`frm16`/`frm24`/`frm32` format
 - Preliminary analysis, still subject to change.
 
 ```
