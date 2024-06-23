@@ -94,7 +94,8 @@
 | 0x04   | 4    | Height      |
 
 
-## Preliminary research on the frm16/24/32 format (subject to change)
+## Frame `frm`,`frm16`/`frm24`/`frm32` format
+- Preliminary analysis, still subject to change.
 
 ```
 TN: Swarm Demo (1998/07/14) uses a different frame format.
