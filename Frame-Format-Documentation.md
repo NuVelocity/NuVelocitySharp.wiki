@@ -159,5 +159,5 @@ file size = embedded image (encoded in rgb 565, can be RLE)
         * RGB565 = (((RGB888&0xf80000)>>8) + ((RGB888&0xfc00)>>5) + ((RGB888&0xf8)>>3));
     * If RLE encoded, the first 4 bytes is a duplicate of the file size.
 
-image height / 2 = list of 4-byte indices of the leftmost pixel of each row 
+(((image height / 2) * 2) * 4) = list of 4-byte indices of the leftmost and center pixel of each row until the middle row
 ```
