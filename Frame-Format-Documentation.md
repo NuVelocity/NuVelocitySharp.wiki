@@ -106,6 +106,7 @@ TN: Swarm Demo (1998/07/14) uses a different frame format.
     * 0x2E - Star Trek Away Team (Demo)
     * 0x31 - Ricochet Xtreme
     * 0x32 - Swarm
+    * 0x32 
     * 0x35 - All Ricochet Lost Worlds variants, Wik.
 1  = frame type
     * 0x08 - frm
@@ -122,10 +123,13 @@ TN: Swarm Demo (1998/07/14) uses a different frame format.
     * 4108 (0x100C) - Ricochet Lost Worlds: Recharged
                         1.1 Build 29 RA, 2004/10/27
     * 4107 (0x100B) - Ricochet Lost Worlds
-                        1.1 Build 33 STM, 2007/03/30 [released April 20, 2007]
+                        1.1 Build 33 STM, 2007/03/29 17:39:50 [released April 20, 2007]
+    * 2497 (0x09C1) - Ricochet Lost Worlds
     * 2847 (0x0B1F) - Ricochet Lost Worlds
     * 2846 (0x0B1E) - Ricochet Lost Worlds
-                        1.0 Build 20 RA, 2005/12/15
+    * varies        - Ricochet Lost Worlds
+                        1.0 Build 20, 2004/05/03 16:42:51
+                        1.0 Build 20, 2004/05/04 12:55:15 (No DRM/mjrtl aka MumboJumbo Retail)
     * 1092 (0x0444) - Star Trek Away Team (Demo)
     * 904  (0x0388) - Star Trek Away Team (Demo)
     * 379  (0x017B) - Star Trek Away Team (Demo)
@@ -135,6 +139,9 @@ TN: Swarm Demo (1998/07/14) uses a different frame format.
     * 190  (0x00BE) - Swarm (File Icon.frm16)
     * 189  (0x00BD) - Swarm (some frm16's, all fonts.frm32)
                         1.4 Build 262, 2003/04/21
+    * 0    (0x0000) - Lionheart
+    * 107  (0x006B) - Lionheart
+                        1.0 Build 3005, 2003/07/29 13:58:58
     * 25   (0x0019) - Ricochet Xtreme
                         1.4 Build 75, 2006/12/28
     * 18   (0x0012) - Ricochet Xtreme
@@ -187,5 +194,4 @@ layer n size = embedded image
     * ARGB8888
 
 (((image height / 2) * 2) * 4) = list of 4-byte indices of the leftmost and center pixel of each row until the middle row
-
 ```
