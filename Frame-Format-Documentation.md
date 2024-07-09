@@ -199,6 +199,7 @@ layer n size = embedded image
 ## Sequence `seq`/`seq16`/`seq24`/`seq32` format
 - Preliminary analysis, still subject to change.
 
+```
 TN: Font sequences have a slightly different format.
 
 2  = padding [tn: scan]
@@ -281,4 +282,4 @@ na = blit type (text)
 1  = Frame separator (0x01) or Empty sequence indicator (0x00)
 nb = Frame data
      [TN: engine revision/unknown 1 seems to be missing]
- 
+``` 
