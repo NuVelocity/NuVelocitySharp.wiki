@@ -98,16 +98,17 @@
 - Preliminary analysis, still subject to change.
 
 ```
+byte count | = | description
+
 TN: Swarm Demo (1998/07/14) uses a different frame format.
     Swarm Gold uses the newer frame format.
     01 Ivy - point of comparison for Zax frm vs frm16
 
 1  = magic byte
-    * 0x2E - Star Trek Away Team (Demo)
-    * 0x31 - Ricochet Xtreme
-    * 0x32 - Swarm
-    * 0x32 
-    * 0x35 - All Ricochet Lost Worlds variants, Wik.
+    * 0x2E - Star Trek Away Team
+    * 0x31 - Ricochet Xtreme, Zax
+    * 0x32 - Swarm 1.4, Lionheart
+    * 0x35 - Ricochet Lost Worlds, Wik
 1  = frame type
     * 0x08 - frm
     * 0x10 - frm16
@@ -133,7 +134,7 @@ TN: Swarm Demo (1998/07/14) uses a different frame format.
     * 1092 (0x0444) - Star Trek Away Team (Demo)
     * 904  (0x0388) - Star Trek Away Team (Demo)
     * 379  (0x017B) - Star Trek Away Team (Demo)
-                        1.0 Demo, 2001/03/14
+                        1.0 Demo, 2001/03/14 19:38:29
     * 207  (0x00CF) - Swarm
     * 192  (0x00C0) - Swarm (some frm16's)
     * 190  (0x00BE) - Swarm (File Icon.frm16)
@@ -154,7 +155,7 @@ TN: Swarm Demo (1998/07/14) uses a different frame format.
     * 74   (0x004A) - Wik and the Fable of Souls
                         070502 (2007/05/02) [released May 10, 2007]
 
-4  = flags (ABC00DE0 00F0000G 00000000 00000000)
+4  = flags (0b00000000_00000000_00F0000G_ABC00DE0)
           n layers
     [frm]
     C   - 5 layers      (0x00000020)
@@ -186,14 +187,22 @@ layer n size = embedded image
     [frm 16]
     * RGB565:
         * RGB565 = (((red & 0xf8)<<8) + ((green & 0xfc)<<3) + (blue>>3))
-        * RGB565 = (((RGB888&0xf80000)>>8) + ((RGB888&0xfc00)>>5) + ((RGB888&0xf8)>>3));
+        * RGB565 = (((RGB888&0xf80000)>>8) + ((RGB888&0xfc00)>>5) + ((RGB888&0xf8)>>3))
     * If RLE encoded, the first 4 bytes is a duplicate of the file size.
     [frm24]
     * RGB888
     [frm32]
     * ARGB8888
 
-(((image height / 2) * 2) * 4) = list of 4-byte indices of the leftmost and center pixel of each row until the middle row
+(image height * 4) = list of 4-byte indices of the leftmost and center pixel of each row until the middle row
+
+---
+
+if layers 1, 4, and 5 are in use...
+
+- layer 1: count of transparent pixels
+- layer 4: alpha value of semi-transparent pixels
+- layer 5: image data in RLE
 ```
 
 ## Sequence `seq`/`seq16`/`seq24`/`seq32` format
