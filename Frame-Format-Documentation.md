@@ -195,3 +195,90 @@ layer n size = embedded image
 
 (((image height / 2) * 2) * 4) = list of 4-byte indices of the leftmost and center pixel of each row until the middle row
 ```
+
+## Sequence `seq`/`seq16`/`seq24`/`seq32` format
+- Preliminary analysis, still subject to change.
+
+TN: Font sequences have a slightly different format.
+
+2  = padding [tn: scan]
+1  = flags (0b1101A000)
+    A - [UK2] Unknown 4-byte field is present.
+        0xD8 present, 0xD0 absent
+1  = magic byte (0x41)
+4  = unknown value that varies per game
+    * 0x44128000 - Star Trek Away Team
+    * 0x43760000 - Ricochet Lost Worlds
+    * 0x43600000 - Swarm 1.4
+    * 0x43600000 - Ricochet Xtreme 1.3b60 - 1.4b75
+    * 0x435F0000 - Ricochet Xtreme 1.01b50
+    * 0x43520000 - Lionheart
+    * 0x434F0000 - Zax
+
+[UK2]
+    4  = unknown (usually 0x00000000)
+4  = Number of embedded frames
+4  = Frames Per Second (IEEE 754 float)
+
+[STAT/ZAX]
+    1  = Center Hot Spot? (0x01)
+4  = strlen of blit type text
+na = blit type (text)
+
+[RLW]
+    4  = X offset
+    4  = Y offset
+    4  = Use Every
+    1  = Always Include Last Frame
+    1  = Center Hot Spot
+    1  = Blended With Black
+    1  = Crop Color 0
+    1  = Use 8 Bit Alpha
+    1  = Run Length Encode
+    1  = Do Dither
+    1  = Loss Less
+    4  = Quality
+
+[LION]
+    4  = X offset
+    4  = Y offset
+    1  = Center Hot Spot?
+    1  = Blended With Black?
+    1  = Crop Color 0?
+    1  = Use 8 Bit Alpha?
+    1  = Do Dither?
+
+[SWARM 1.4/RX]
+    4  = X offset
+    4  = Y offset
+    1  = Center Hot Spot?
+    1  = Blended With Black?
+    1  = Crop Color 0?
+    1  = Use 8 Bit Alpha?
+    1  = Do Dither?
+    1  = Loss Less?
+    4  = Quality? [detect garbage values]
+
+[STAT/ZAX]
+    1  = Blended With Black?
+    1  = Crop Color 0?
+    1  = Use 8 Bit Alpha?
+    1  = Dither?
+    4  = X offset
+    4  = Y offset
+
+[FONT-RLW/RX/STAT]
+    4 = Height Without Descenders
+    4 = First ASCII
+    4 = Last ASCII
+    1 = Fixed Width
+
+4  = Hotspot X
+4  = Hotspot Y
+4  = Center X (after cropping)
+4  = Center Y (after cropping)
+
+1  = Frame separator (0x01) or Empty sequence indicator (0x00)
+nb = Frame data
+     [TN: engine revision/unknown 1 seems to be missing]
+ 
